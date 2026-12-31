@@ -103,7 +103,7 @@ services:
     networks:
       - mall
   
-  namesrv:
+  rocketmq-namesrv:
     image: registry.cn-guangzhou.aliyuncs.com/devyunze/rocketmq:5.3.3
     container_name: dev-rocketmq-namesrv-5.3.3
     ports:
@@ -113,7 +113,7 @@ services:
     networks:
       - mall
   
-  broker:
+  rocketmq-broker:
     image: registry.cn-guangzhou.aliyuncs.com/devyunze/rocketmq:5.3.3
     container_name: dev-rocketmq-broker-5.3.3
     volumes:
@@ -123,7 +123,7 @@ services:
       - "10909:10909"
     depends_on:
       - namesrv
-    command: "sh mqbroker -n namesrv:9876 -c /home/rocketmq/rocketmq-5.3.3/conf/broker.conf"
+    command: "sh mqbroker -n rocketmq-namesrv:9876 -c /home/rocketmq/rocketmq-5.3.3/conf/broker.conf"
     restart: unless-stopped
     networks:
       - mall
@@ -132,7 +132,7 @@ services:
     image: registry.cn-guangzhou.aliyuncs.com/devyunze/rocketmq-dashboard:2.1.0
     container_name: dev-rocketmq-dashboard-2.1
     environment:
-      - JAVA_OPTS=-Drocketmq.namesrv.addr=namesrv:9876
+      - JAVA_OPTS=-Drocketmq.namesrv.addr=rocketmq-namesrv:9876
     ports:
       - "8082:8082"
     restart: unless-stopped
